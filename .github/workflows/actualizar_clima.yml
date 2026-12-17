@@ -1,0 +1,60 @@
+name: Actualizar Datos COREBE - Palma Sola
+
+on:
+  schedule:
+    - cron: '24,54 * * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Ventana de días recientes a refrescar desde Polaris (1, 3, 7, 14, 30)'
+        required: false
+        default: '3'
+      include_current_pdf:
+        description: 'Generar también el PDF del mes en curso (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar-clima:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas openpyxl reportlab
+
+      - name: Descargar datos Polaris COREBE y generar reportes
+        run: |
+          DAYS="${{ github.event.inputs.days || '3' }}"
+          EXTRA_FLAG=""
+          if [ "${{ github.event.inputs.include_current_pdf }}" = "true" ]; then
+            EXTRA_FLAG="--include-current-pdf"
+          fi
+          python actualizar_clima.py --days "$DAYS" $EXTRA_FLAG
+
+      - name: Confirmar y subir cambios (Commit & Push)
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add current.json historico_horario.* datos_diarios.* \
+                  downld02.txt downld08.txt NOAAMO.TXT NOAAYR*.TXT anios_disponibles.json informes.json *.pdf || true
+          if git diff --staged --quiet; then
+            echo "No hay cambios nuevos para commitear."
+          else
+            git commit -m "Auto: Actualización COREBE Palma Sola [skip ci]"
+            git push
+          fi

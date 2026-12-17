@@ -57990,21 +57990,21 @@
     "hora_max": "00:00",
     "temp_min": 21.5,
     "hora_min": "01:00",
-    "hum_media": 74.8,
-    "hum_max": 76.3,
+    "hum_media": 76.0,
+    "hum_max": 79.5,
     "hum_min": 72.8,
-    "presion_med": 930.4,
+    "presion_med": 930.2,
     "lluvia_mm": 0.0,
     "lluvia_max_horaria": 0.0,
     "rad_solar_max": 2.0,
-    "rad_solar_media": 2.0,
+    "rad_solar_media": 1.8,
     "et_mm": 0.03,
-    "viento_med": 6.3,
+    "viento_med": 5.4,
     "viento_max": 6.8,
     "hora_viento_max": "01:00",
     "dir_dom": "SW",
     "grados_calor": 0.0,
-    "grados_frio": 0.4,
-    "registros": 3
+    "grados_frio": 0.6,
+    "registros": 4
   }
 ]

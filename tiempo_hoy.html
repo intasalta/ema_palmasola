@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Palma Sola Clima - COREBE</title>
+
+  <link rel="manifest" href="./manifest.json" id="manifest-placeholder" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icono_app.png" />
+  <link rel="shortcut icon" href="./icono_app.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icono_app.png" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Palma Sola" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      background: radial-gradient(circle at top, #111827 0%, #090d16 100%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+      padding-left: max(0.85rem, env(safe-area-inset-left));
+      padding-right: max(0.85rem, env(safe-area-inset-right));
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+    }
+    .glass-hero {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.92) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.5);
+    }
+    .pulse-dot {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full flex flex-col justify-start max-w-md mx-auto space-y-3">
+
+  <header class="glass-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between border-slate-800/80">
+    <div class="flex items-center gap-2.5">
+      <div class="bg-white/95 p-1 rounded-xl shadow-sm flex items-center justify-center w-9 h-9 shrink-0">
+        <img src="./logo_inta.png" alt="INTA" class="w-full h-full object-contain" onerror="this.parentElement.style.display='none'" />
+      </div>
+      <div class="leading-tight">
+        <div class="flex items-center gap-1.5">
+          <span class="text-sm font-bold text-white tracking-wide">Palma Sola</span>
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-950/80 text-sky-300 border border-sky-600/30">San Martín, Salta</span>
+        </div>
+        <div class="flex items-center gap-1.5 mt-0.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot inline-block"></span>
+          <p id="last-update" class="text-[11px] text-slate-400 font-medium">Actualizando...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <button id="btn-header-install" onclick="openInstallModal()" title="Instalar en el celular" class="hidden p-2 bg-sky-500/10 hover:bg-sky-500/20 active:scale-95 text-sky-400 rounded-xl border border-sky-500/30 text-xs font-semibold flex items-center gap-1">
+        <i data-lucide="smartphone" class="w-4 h-4"></i>
+        <span class="text-[11px] pr-0.5">Instalar</span>
+      </button>
+
+      <button id="btn-refresh" onclick="fetchWeatherData()" title="Actualizar datos" class="p-2.5 bg-slate-800/90 hover:bg-slate-700 active:scale-95 transition-all rounded-xl text-slate-300 hover:text-white border border-slate-700/50 shadow-inner">
+        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <div id="install-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-3">
+    <div class="glass-card bg-slate-900/95 border border-sky-500/30 rounded-3xl p-5 w-full max-w-sm shadow-2xl relative animate-fade-in text-slate-100">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="p-1 bg-sky-500/10 rounded-2xl flex items-center justify-center w-14 h-14 shrink-0 overflow-hidden border border-sky-400/20 shadow-md">
+          <img src="./icono_app.png" alt="Clima COREBE" class="w-full h-full object-cover rounded-xl" onerror="this.src='./logo_inta.png'" />
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-white">Instalar en la pantalla de inicio</h3>
+          <p class="text-xs text-sky-300 font-medium">Acceso rápido con ícono en tu celular</p>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+        Podés consultar el tiempo de la estación Palma Sola (COREBE - Palma Sola, Santa Bárbara, Jujuy) al instante desde tu teléfono.
+      </p>
+
+      <div id="ios-instructions" class="hidden bg-slate-800/80 p-3 rounded-2xl border border-slate-700 text-xs space-y-2 mb-4">
+        <p class="font-semibold text-sky-300 flex items-center gap-1.5">
+          <i data-lucide="info" class="w-4 h-4"></i> En Safari (iPhone):
+        </p>
+        <p class="text-slate-300">1. Tocá el botón <strong>Compartir</strong> <span class="inline-flex px-1.5 py-0.5 bg-slate-700 rounded text-[11px] text-sky-400">⎋</span> en la barra inferior.</p>
+        <p class="text-slate-300">2. Deslizá y elegí <strong>"Agregar al inicio"</strong> <span class="inline-flex px-1.5 py-0.5 bg-slate-700 rounded text-[11px] text-sky-400">➕</span>.</p>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <button id="btn-install-action" onclick="handleInstallClick()" class="w-full py-2.5 px-4 bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-bold rounded-xl text-xs transition shadow-lg flex items-center justify-center gap-2">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Agregar a la Pantalla de Inicio</span>
+        </button>
+
+        <button onclick="dismissInstallModal()" class="w-full py-2 text-center text-xs text-slate-400 hover:text-slate-200">
+          Ahora no / Ya la instalé
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex flex-col space-y-3 flex-1">
+
+    <!-- Card Principal: Temperatura Actual + Hora + Extremos Diarios + Sensación Térmica -->
+    <div class="glass-hero rounded-3xl p-4 sm:p-5 relative overflow-hidden flex flex-col justify-between">
+      <div class="absolute -right-8 -top-8 w-36 h-36 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-8 -bottom-8 w-36 h-36 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="flex items-center justify-between mb-1">
+        <div class="flex items-center gap-1.5">
+          <i data-lucide="thermometer" class="w-4 h-4 text-amber-400"></i>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Temperatura Actual</span>
+        </div>
+        <div class="flex items-center gap-1 text-[11px] text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded-full border border-slate-700/60 font-medium">
+          <i data-lucide="clock" class="w-3 h-3 text-sky-400"></i>
+          <span id="temp-time">--:--</span> hs
+        </div>
+      </div>
+
+      <div class="flex items-baseline justify-between my-1">
+        <div class="flex items-baseline">
+          <span id="temp-val" class="text-6xl font-black tracking-tight text-white drop-shadow">--</span>
+          <span class="text-2xl font-bold text-amber-400 ml-1">°C</span>
+        </div>
+        <div id="st-pill" class="text-right text-xs bg-slate-900/60 px-2.5 py-1 rounded-xl border border-slate-700/40">
+          <span class="text-[10px] uppercase font-bold text-slate-400 block">Sensación</span>
+          <span class="font-bold text-amber-300 text-sm"><span id="st-val">--</span>°C</span>
+        </div>
+      </div>
+
+      <div class="pt-2 mt-1 border-t border-slate-700/50 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-1 text-slate-300">
+          <span class="text-rose-400 font-bold">▲ Máx:</span>
+          <span id="temp-hi" class="font-bold text-white">--</span>°C
+          <span id="temp-hi-time" class="text-[10px] text-slate-400 font-normal">(--:--)</span>
+        </div>
+        <div class="h-3 w-px bg-slate-700"></div>
+        <div class="flex items-center gap-1 text-slate-300">
+          <span class="text-sky-400 font-bold">▼ Mín:</span>
+          <span id="temp-low" class="font-bold text-white">--</span>°C
+          <span id="temp-low-time" class="text-[10px] text-slate-400 font-normal">(--:--)</span>
+        </div>
+        <div class="h-3 w-px bg-slate-700"></div>
+        <div class="flex items-center gap-1 text-slate-400 text-[11px]">
+          <span>Rocío:</span>
+          <span id="dew-val" class="font-medium text-slate-200">--</span>°C
+        </div>
+      </div>
+    </div>
+
+    <!-- Grilla 2x2 de Parámetros Meteorológicos -->
+    <div class="grid grid-cols-2 gap-2.5">
+
+      <!-- Tarjeta 1: Humedad Relativa -->
+      <div class="glass-card rounded-2xl p-3.5 flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between text-slate-400 mb-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider">Humedad</span>
+          <i data-lucide="droplets" class="w-4 h-4 text-sky-400"></i>
+        </div>
+        <div class="flex items-baseline my-0.5">
+          <span id="humidity-val" class="text-3xl font-extrabold text-white">--</span>
+          <span class="text-base font-bold text-sky-400 ml-0.5">%</span>
+        </div>
+        <p class="text-[10px] text-slate-400 mt-1 truncate">
+          Presión: <strong id="bar-val" class="text-slate-200 font-semibold">--</strong> hPa
+        </p>
+      </div>
+
+      <!-- Tarjeta 2: Precipitación del Día -->
+      <div class="glass-card rounded-2xl p-3.5 flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between text-slate-400 mb-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider">Lluvia del Día</span>
+          <i data-lucide="cloud-rain" class="w-4 h-4 text-blue-400"></i>
+        </div>
+        <div class="flex items-baseline my-0.5">
+          <span id="rain-val" class="text-3xl font-extrabold text-white">--</span>
+          <span class="text-base font-bold text-blue-400 ml-0.5">mm</span>
+        </div>
+        <p class="text-[10px] text-slate-400 mt-1 truncate">
+          Últ. hora: <span id="rain-1h-val" class="text-slate-200 font-medium">0.0</span> mm
+        </p>
+      </div>
+
+      <!-- Tarjeta 3: Radiación Solar (PIR) -->
+      <div class="glass-card rounded-2xl p-3.5 flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between text-slate-400 mb-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider">Rad. Solar</span>
+          <i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
+        </div>
+        <div class="flex items-baseline my-0.5">
+          <span id="solar-val" class="text-3xl font-extrabold text-white">--</span>
+          <span class="text-xs font-bold text-amber-400 ml-1">W/m²</span>
+        </div>
+        <p class="text-[10px] text-slate-400 mt-1 truncate">
+          Máx. día: <strong id="solar-hi-val" class="text-amber-300 font-semibold">--</strong> W/m²
+        </p>
+      </div>
+
+      <!-- Tarjeta 4: Viento -->
+      <div class="glass-card rounded-2xl p-3.5 flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between text-slate-400 mb-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider">Viento</span>
+          <i data-lucide="wind" class="w-4 h-4 text-teal-400"></i>
+        </div>
+        <div class="flex items-baseline my-0.5">
+          <span id="wind-speed-val" class="text-3xl font-extrabold text-white">--</span>
+          <span class="text-xs font-bold text-teal-400 ml-1">km/h</span>
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1">
+          <span class="truncate">Rumbo: <strong id="wind-dir-val" class="text-slate-200 font-semibold">---</strong></span>
+          <span class="truncate">Máx: <strong id="wind-hi-val" class="text-slate-200 font-semibold">--</strong></span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tarjeta 5: ET0 Calculada por esta plataforma (FAO-56) -->
+    <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between relative overflow-hidden">
+      <div>
+        <div class="flex items-center gap-1.5 text-slate-400 mb-0.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Evapotransp. (ET₀)</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">Calc. plataforma</span>
+        </div>
+        <div class="flex items-baseline">
+          <span id="et-daily-val" class="text-2xl font-extrabold text-white">--</span>
+          <span class="text-xs font-bold text-emerald-400 ml-1">mm hoy</span>
+        </div>
+        <p class="text-[10px] text-slate-400 mt-0.5">Modelo FAO-56 Penman-Monteith horario</p>
+      </div>
+      <div class="text-right text-[11px] text-slate-300 space-y-1">
+        <div>Últ. hora: <strong id="et-hour-val" class="text-emerald-300 font-semibold">-- mm</strong></div>
+        <div>Mes: <strong id="et-month-val" class="text-slate-100 font-semibold">-- mm</strong></div>
+      </div>
+    </div>
+
+    <div class="pt-1 flex flex-col items-center gap-2">
+      <button onclick="fetchWeatherData()" class="w-full py-2.5 px-4 bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-500 hover:to-sky-600 active:scale-[0.98] transition-all rounded-xl font-bold text-xs flex items-center justify-center gap-2 text-white shadow-md shadow-sky-950/60 border border-sky-400/20">
+        <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+        Actualizar Datos
+      </button>
+
+      <div class="w-full bg-amber-500/10 border border-amber-500/25 rounded-xl p-2.5 flex items-start gap-2 text-left">
+        <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+        <p class="text-[11px] text-amber-200/90 leading-tight">
+          Datos horarios sincronizados automáticamente desde COREBE (Polaris). Eventuales demoras pueden deberse a transmisión satelital o mantenimiento de la estación.
+        </p>
+      </div>
+
+      <div class="text-center pt-0.5">
+        <p class="text-[11px] text-slate-400 font-medium">
+          Estación Automática MET-Sat (COREBE) · Palma Sola
+        </p>
+        <p class="text-[10px] text-slate-500 mt-0.5">
+          Lat -23.9736 | Long -64.3195 · Alt. 695 msnm · Palma Sola, Santa Bárbara, Jujuy
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const CURRENT_JSON_URL = './current.json';
+    lucide.createIcons();
+
+    async function fetchWeatherData() {
+      const btnRefresh = document.getElementById('btn-refresh');
+      btnRefresh.classList.add('animate-spin');
+
+      try {
+        const resCur = await fetch(CURRENT_JSON_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!resCur.ok) throw new Error('No se pudo acceder a current.json');
+        const cur = await resCur.json();
+        processData(cur);
+      } catch (error) {
+        console.error(error);
+        document.getElementById('last-update').innerText = 'Sin conexión de datos';
+      } finally {
+        setTimeout(() => {
+          btnRefresh.classList.remove('animate-spin');
+        }, 350);
+      }
+    }
+
+    function processData(cur) {
+      const fmt = (v, dec = 1) => (v !== null && v !== undefined && !isNaN(Number(v))) ? Number(v).toFixed(dec) : '--';
+      const date = cur?.station_date || '--';
+      const time = cur?.station_time || '--';
+      const temp = fmt(cur?.temp_out, 1);
+      const tempMin = fmt(cur?.low_outside_temp, 1);
+      const tempMax = fmt(cur?.hi_outside_temp, 1);
+      const tempMinTime = cur?.low_outside_temp_time || '';
+      const tempMaxTime = cur?.hi_outside_temp_time || '';
+      const humidity = fmt(cur?.hum_out, 0);
+      const bar = fmt(cur?.bar, 1);
+      const dailyRain = fmt(cur?.rain_day, 1) === '--' ? '0.0' : fmt(cur?.rain_day, 1);
+      const rain1h = fmt(cur?.rain_1h, 1) === '--' ? '0.0' : fmt(cur?.rain_1h, 1);
+      const solar = fmt(cur?.solar_rad, 0);
+      const solarHi = fmt(cur?.hi_solar_rad, 0);
+      const etDaily = fmt(cur?.et_day, 2);
+      const etHour = fmt(cur?.et_1h, 2);
+      const etMonth = fmt(cur?.et_month, 1);
+      const dew = fmt(cur?.dew_point, 1);
+
+      let st = temp;
+      const numTemp = parseFloat(temp);
+      if (!isNaN(numTemp) && cur) {
+        if (numTemp >= 21 && cur.heat_index !== null && cur.heat_index !== undefined) {
+          st = fmt(cur.heat_index, 1);
+        } else if (numTemp < 15 && cur.wind_chill !== null && cur.wind_chill !== undefined) {
+          st = fmt(cur.wind_chill, 1);
+        }
+      }
+
+      const windSpeed = fmt(cur?.wind_speed, 1) === '--' ? '0.0' : fmt(cur?.wind_speed, 1);
+      const windDir = cur?.wind_dir || '---';
+      const windDeg = cur?.wind_deg !== null && cur?.wind_deg !== undefined ? String(cur.wind_deg) : '';
+      const windHi = fmt(cur?.hi_wind_speed, 1);
+
+      document.getElementById('temp-val').innerText = temp;
+      document.getElementById('temp-time').innerText = time;
+      document.getElementById('temp-hi').innerText = tempMax;
+      document.getElementById('temp-hi-time').innerText = tempMaxTime ? `(${tempMaxTime})` : '';
+      document.getElementById('temp-low').innerText = tempMin;
+      document.getElementById('temp-low-time').innerText = tempMinTime ? `(${tempMinTime})` : '';
+      document.getElementById('st-val').innerText = st;
+      document.getElementById('dew-val').innerText = dew;
+
+      document.getElementById('humidity-val').innerText = humidity;
+      document.getElementById('bar-val').innerText = bar;
+      document.getElementById('rain-val').innerText = dailyRain;
+      document.getElementById('rain-1h-val').innerText = rain1h;
+      document.getElementById('solar-val').innerText = solar;
+      document.getElementById('solar-hi-val').innerText = solarHi;
+      document.getElementById('et-daily-val').innerText = etDaily;
+      document.getElementById('et-hour-val').innerText = etHour !== '--' ? `${etHour} mm` : '-- mm';
+      document.getElementById('et-month-val').innerText = etMonth !== '--' ? `${etMonth} mm` : '-- mm';
+
+      document.getElementById('wind-speed-val').innerText = windSpeed;
+      let dirDisplay = (windDir === '---' || !windDir) ? 'Calma' : windDir;
+      if (windDeg && dirDisplay !== 'Calma') {
+        dirDisplay += ` (${windDeg}°)`;
+      }
+      document.getElementById('wind-dir-val').innerText = dirDisplay;
+      document.getElementById('wind-hi-val').innerText = windHi !== '--' ? `${windHi} km/h` : '--';
+
+      document.getElementById('last-update').innerText = `${date} • ${time} hs`;
+      lucide.createIcons();
+    }
+
+    let deferredPrompt = null;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('btn-header-install').classList.remove('hidden');
+      checkFirstTimeOpen();
+    });
+
+    function checkFirstTimeOpen() {
+      if (isStandalone) return;
+      const hasShown = localStorage.getItem('pwa_prompt_opened');
+      if (!hasShown) {
+        openInstallModal();
+      } else {
+        document.getElementById('btn-header-install').classList.remove('hidden');
+      }
+    }
+
+    function openInstallModal() {
+      const modal = document.getElementById('install-modal');
+      const iosGuide = document.getElementById('ios-instructions');
+      const actionBtn = document.getElementById('btn-install-action');
+
+      if (isIos) {
+        iosGuide.classList.remove('hidden');
+        actionBtn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i><span>Seguir pasos arriba</span>';
+      } else {
+        iosGuide.classList.add('hidden');
+        actionBtn.innerHTML = '<i data-lucide="download" class="w-4 h-4"></i><span>Agregar a Pantalla de Inicio</span>';
+      }
+
+      modal.classList.remove('hidden');
+      document.getElementById('btn-header-install').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    async function handleInstallClick() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') dismissInstallModal();
+        deferredPrompt = null;
+      } else if (isIos) {
+        dismissInstallModal();
+      } else {
+        alert('Para agregar el ícono, abrí el menú de tu navegador y seleccioná "Instalar aplicación" o "Agregar a la pantalla principal".');
+        dismissInstallModal();
+      }
+    }
+
+    function dismissInstallModal() {
+      document.getElementById('install-modal').classList.add('hidden');
+      localStorage.setItem('pwa_prompt_opened', 'true');
+    }
+
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        self.addEventListener('install', e => self.skipWaiting());
+        self.addEventListener('activate', e => self.clients.claim());
+        self.addEventListener('fetch', e => e.respondWith(fetch(e.request)));
+      `;
+      const blobSW = new Blob([swCode], { type: 'text/javascript' });
+      navigator.serviceWorker.register(URL.createObjectURL(blobSW)).catch(() => {});
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      fetchWeatherData();
+      setTimeout(checkFirstTimeOpen, 1000);
+    });
+  </script>
+</body>
+</html>

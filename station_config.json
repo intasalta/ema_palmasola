@@ -1,0 +1,16 @@
+{
+  "folder": "palma_sola",
+  "station_id": 103,
+  "polaris_name": "Palma Sola",
+  "name": "Palma Sola",
+  "short_name": "COREBE Palma Sola",
+  "city": "Santa Bárbara",
+  "province": "Jujuy",
+  "location_label": "Palma Sola, Santa Bárbara, Jujuy",
+  "latitude": -23.9736,
+  "longitude": -64.3195,
+  "elevation_m": 695,
+  "model": "Estación Automática MET-Sat (COREBE)",
+  "polaris_url": "http://corebe.ddns.net/polaris?guest=JMB",
+  "polaris_table_url": "http://corebe.ddns.net/polaris/viewer/table/103"
+}

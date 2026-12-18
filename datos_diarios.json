@@ -57993,18 +57993,18 @@
     "hum_media": 62.8,
     "hum_max": 85.3,
     "hum_min": 39.3,
-    "presion_med": 926.9,
+    "presion_med": 926.8,
     "lluvia_mm": 0.0,
     "lluvia_max_horaria": 0.0,
     "rad_solar_max": 1060.8,
-    "rad_solar_media": 346.7,
-    "et_mm": 6.66,
-    "viento_med": 9.1,
+    "rad_solar_media": 332.3,
+    "et_mm": 6.68,
+    "viento_med": 9.0,
     "viento_max": 19.1,
     "hora_viento_max": "16:00",
     "dir_dom": "NNE",
     "grados_calor": 0.0,
-    "grados_frio": 8.6,
-    "registros": 23
+    "grados_frio": 9.0,
+    "registros": 24
   }
 ]

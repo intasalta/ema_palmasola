@@ -58110,21 +58110,21 @@
     "hora_max": "18:00",
     "temp_min": 23.9,
     "hora_min": "07:00",
-    "hum_media": 52.9,
+    "hum_media": 53.3,
     "hum_max": 76.5,
     "hum_min": 37.8,
     "presion_med": 922.8,
     "lluvia_mm": 0.0,
     "lluvia_max_horaria": 0.0,
     "rad_solar_max": 1012.8,
-    "rad_solar_media": 319.6,
-    "et_mm": 7.09,
-    "viento_med": 9.0,
+    "rad_solar_media": 306.3,
+    "et_mm": 7.12,
+    "viento_med": 8.8,
     "viento_max": 20.5,
     "hora_viento_max": "15:00",
     "dir_dom": "E",
     "grados_calor": 0.0,
-    "grados_frio": 13.8,
-    "registros": 23
+    "grados_frio": 14.3,
+    "registros": 24
   }
 ]

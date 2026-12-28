@@ -58198,5 +58198,29 @@
     "grados_calor": 0.0,
     "grados_frio": 4.7,
     "registros": 24
+  },
+  {
+    "fecha": "2026-12-28",
+    "temp_media": 18.9,
+    "temp_max": 18.9,
+    "hora_max": "00:00",
+    "temp_min": 18.9,
+    "hora_min": "00:00",
+    "hum_media": 86.9,
+    "hum_max": 86.9,
+    "hum_min": 86.9,
+    "presion_med": 935.8,
+    "lluvia_mm": 0.6,
+    "lluvia_max_horaria": 0.6,
+    "rad_solar_max": 1.8,
+    "rad_solar_media": 1.8,
+    "et_mm": 0.0,
+    "viento_med": 5.8,
+    "viento_max": 5.8,
+    "hora_viento_max": "00:00",
+    "dir_dom": "SSW",
+    "grados_calor": 0.0,
+    "grados_frio": 0.0,
+    "registros": 1
   }
 ]

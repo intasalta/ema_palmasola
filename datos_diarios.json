@@ -58182,21 +58182,21 @@
     "hora_max": "13:00",
     "temp_min": 17.9,
     "hora_min": "07:00",
-    "hum_media": 58.4,
+    "hum_media": 58.0,
     "hum_max": 80.2,
     "hum_min": 37.7,
-    "presion_med": 935.7,
+    "presion_med": 935.6,
     "lluvia_mm": 0.0,
     "lluvia_max_horaria": 0.0,
     "rad_solar_max": 1047.6,
-    "rad_solar_media": 295.7,
-    "et_mm": 5.02,
+    "rad_solar_media": 282.4,
+    "et_mm": 5.06,
     "viento_med": 8.0,
     "viento_max": 16.2,
     "hora_viento_max": "14:00",
     "dir_dom": "SE",
     "grados_calor": 0.0,
-    "grados_frio": 4.2,
-    "registros": 21
+    "grados_frio": 4.5,
+    "registros": 22
   }
 ]

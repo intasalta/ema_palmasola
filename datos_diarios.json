@@ -58206,21 +58206,21 @@
     "hora_max": "00:00",
     "temp_min": 18.5,
     "hora_min": "01:00",
-    "hum_media": 88.1,
-    "hum_max": 89.1,
+    "hum_media": 88.4,
+    "hum_max": 89.2,
     "hum_min": 86.9,
-    "presion_med": 935.4,
+    "presion_med": 935.0,
     "lluvia_mm": 1.8,
     "lluvia_max_horaria": 1.2,
     "rad_solar_max": 2.0,
     "rad_solar_media": 1.8,
     "et_mm": 0.0,
-    "viento_med": 4.4,
+    "viento_med": 4.2,
     "viento_max": 5.8,
     "hora_viento_max": "00:00",
     "dir_dom": "SW",
     "grados_calor": 0.0,
-    "grados_frio": 0.0,
-    "registros": 3
+    "grados_frio": 0.1,
+    "registros": 4
   }
 ]

@@ -58209,18 +58209,18 @@
     "hum_media": 68.0,
     "hum_max": 89.3,
     "hum_min": 39.8,
-    "presion_med": 932.0,
+    "presion_med": 931.8,
     "lluvia_mm": 1.8,
     "lluvia_max_horaria": 1.2,
     "rad_solar_max": 1074.2,
-    "rad_solar_media": 285.1,
-    "et_mm": 4.79,
+    "rad_solar_media": 272.8,
+    "et_mm": 4.8,
     "viento_med": 5.5,
     "viento_max": 11.2,
     "hora_viento_max": "18:00",
-    "dir_dom": "N",
+    "dir_dom": "NNW",
     "grados_calor": 0.0,
-    "grados_frio": 4.7,
-    "registros": 22
+    "grados_frio": 4.9,
+    "registros": 23
   }
 ]

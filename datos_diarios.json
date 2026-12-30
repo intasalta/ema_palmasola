@@ -58230,21 +58230,21 @@
     "hora_max": "16:00",
     "temp_min": 21.0,
     "hora_min": "01:00",
-    "hum_media": 60.3,
+    "hum_media": 60.6,
     "hum_max": 75.8,
     "hum_min": 40.8,
     "presion_med": 926.0,
     "lluvia_mm": 0.0,
     "lluvia_max_horaria": 0.0,
     "rad_solar_max": 1092.8,
-    "rad_solar_media": 359.2,
-    "et_mm": 6.54,
-    "viento_med": 8.0,
+    "rad_solar_media": 343.6,
+    "et_mm": 6.55,
+    "viento_med": 7.8,
     "viento_max": 16.2,
     "hora_viento_max": "17:00",
     "dir_dom": "NE",
     "grados_calor": 0.0,
-    "grados_frio": 8.7,
-    "registros": 22
+    "grados_frio": 9.1,
+    "registros": 23
   }
 ]

@@ -58254,21 +58254,21 @@
     "hora_max": "13:00",
     "temp_min": 23.4,
     "hora_min": "07:00",
-    "hum_media": 66.5,
+    "hum_media": 65.5,
     "hum_max": 79.4,
     "hum_min": 47.2,
-    "presion_med": 925.3,
+    "presion_med": 925.6,
     "lluvia_mm": 0.0,
     "lluvia_max_horaria": 0.0,
     "rad_solar_max": 1005.3,
-    "rad_solar_media": 254.4,
-    "et_mm": 3.98,
-    "viento_med": 11.6,
+    "rad_solar_media": 242.5,
+    "et_mm": 4.14,
+    "viento_med": 11.9,
     "viento_max": 34.2,
     "hora_viento_max": "14:00",
     "dir_dom": "S",
     "grados_calor": 0.0,
-    "grados_frio": 6.8,
-    "registros": 17
+    "grados_frio": 7.2,
+    "registros": 18
   }
 ]

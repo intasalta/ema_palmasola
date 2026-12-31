@@ -58273,26 +58273,26 @@
   },
   {
     "fecha": "2026-12-31",
-    "temp_media": 20.8,
+    "temp_media": 20.6,
     "temp_max": 22.3,
     "hora_max": "00:00",
     "temp_min": 19.8,
     "hora_min": "05:00",
-    "hum_media": 79.8,
+    "hum_media": 80.2,
     "hum_max": 83.2,
     "hum_min": 72.4,
     "presion_med": 939.1,
     "lluvia_mm": 0.0,
     "lluvia_max_horaria": 0.0,
     "rad_solar_max": 2.5,
-    "rad_solar_media": 1.8,
-    "et_mm": 0.03,
-    "viento_med": 5.5,
+    "rad_solar_media": 1.7,
+    "et_mm": 0.04,
+    "viento_med": 5.3,
     "viento_max": 9.0,
     "hora_viento_max": "00:00",
     "dir_dom": "SSW",
     "grados_calor": 0.0,
-    "grados_frio": 0.6,
-    "registros": 6
+    "grados_frio": 0.7,
+    "registros": 7
   }
 ]

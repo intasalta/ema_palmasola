@@ -1,0 +1,64 @@
+                            ANNUAL CLIMATOLOGICAL SUMMARY
+
+NAME: COREBE PALMA SOLA  CITY: SANTA BÁRBARA   STATE: JUJUY
+ELEV:   695 m  LAT: 23° 58' 25" S  LONG: 64° 19' 10" W
+
+               TEMPERATURE (°C), HEAT BASE 18.3, COOL BASE 18.3
+                          DEP.  HEAT  COOL                                          
+        MEAN  MEAN        FROM  DEG   DEG                        MAX  MAX  MIN  MIN 
+ YR MO  MAX   MIN   MEAN  NORM  DAYS  DAYS  HI  DATE  LOW  DATE  >=32 <=0  <=0  <=-18 
+------------------------------------------------------------------------------------
+ 27  1  23.7  23.7  23.7   0.0     0     0  23.7   1  23.7   1    0    0    0    0
+ 27  2
+ 27  3
+ 27  4
+ 27  5
+ 27  6
+ 27  7
+ 27  8
+ 27  9
+ 27 10
+ 27 11
+ 27 12
+------------------------------------------------------------------------------------
+        23.7  23.7  23.7   0.0     0     0  23.7 JAN  23.7 JAN    0    0    0    0
+
+                                PRECIPITATION (mm)
+
+               DEP.   MAX        DAYS OF RAIN 
+               FROM   OBS.          OVER
+ YR MO  TOTAL  NORM   DAY  DATE  .2   2   20
+---------------------------------------------
+ 27  1   0.0    0.0   0.0    1    0    0    0
+ 27  2
+ 27  3
+ 27  4
+ 27  5
+ 27  6
+ 27  7
+ 27  8
+ 27  9
+ 27 10
+ 27 11
+ 27 12
+---------------------------------------------
+         0.0   0.0   0.0   --    0    0    0
+
+                                WIND SPEED (km/hr)
+                          DOM
+ YR MO   AVG.  HI   DATE  DIR
+---------------------------------
+ 27  1   4.7   4.7    1    SW
+ 27  2
+ 27  3
+ 27  4
+ 27  5
+ 27  6
+ 27  7
+ 27  8
+ 27  9
+ 27 10
+ 27 11
+ 27 12
+---------------------------------
+         4.7   4.7  JAN    SW

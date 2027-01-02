@@ -58309,14 +58309,14 @@
     "lluvia_mm": 1.5,
     "lluvia_max_horaria": 0.9,
     "rad_solar_max": 925.9,
-    "rad_solar_media": 239.9,
-    "et_mm": 4.06,
-    "viento_med": 6.1,
+    "rad_solar_media": 229.5,
+    "et_mm": 4.07,
+    "viento_med": 6.0,
     "viento_max": 9.7,
     "hora_viento_max": "05:00",
     "dir_dom": "N",
     "grados_calor": 0.0,
-    "grados_frio": 6.1,
-    "registros": 22
+    "grados_frio": 6.4,
+    "registros": 23
   }
 ]
